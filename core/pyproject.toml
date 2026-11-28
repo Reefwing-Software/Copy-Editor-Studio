@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "copyeditor-core"
+version = "0.1.0"
+description = "Manuscript analysis core for Copy Editor: word counts, house-style lints and a JSON-RPC service."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "David Such" }]
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.scripts]
+copyeditor-core = "copyeditor_core.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+copyeditor_core = ["data/*.txt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
