@@ -1,7 +1,7 @@
 // Round-trip tests for the manuscript model.
 //
 // Set BOOK_ROOT to a Source Code checkout to also run the Phase 1 gate on real
-// chapters:  BOOK_ROOT=~/Documents/GitHub/Source-Code npm test
+// chapters:  BOOK_ROOT=~/path/to/book npm test
 
 import { strict as assert } from "node:assert";
 import { readdirSync, readFileSync } from "node:fs";

@@ -16,11 +16,11 @@ python3 -m venv .venv && . .venv/bin/activate
 pip install -e '.[test]'
 pytest -q
 
-copyeditor-core count  ~/Documents/GitHub/Source-Code/manuscript/chapter_*.html
-copyeditor-core lint   ~/Documents/GitHub/Source-Code/manuscript/chapter_*.html          # errors and warnings
-copyeditor-core lint   --all ~/Documents/GitHub/Source-Code/manuscript/chapter_4.html    # plus info and hints
-copyeditor-core analyse --band standard ~/Documents/GitHub/Source-Code/manuscript/chapter_4.html
-copyeditor-core parity ~/Documents/GitHub/Source-Code                                    # Phase 0 gate
+copyeditor-core count  ~/path/to/book/manuscript/chapter_*.html
+copyeditor-core lint   ~/path/to/book/manuscript/chapter_*.html          # errors and warnings
+copyeditor-core lint   --all ~/path/to/book/manuscript/chapter_4.html    # plus info and hints
+copyeditor-core analyse --band standard ~/path/to/book/manuscript/chapter_4.html
+copyeditor-core parity ~/path/to/book                                    # Phase 0 gate
 copyeditor-core serve                                                                    # JSON-RPC on stdio
 ```
 

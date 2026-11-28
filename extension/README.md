@@ -46,6 +46,6 @@ If `python3` on your PATH is not the interpreter where `copyeditor-core` is inst
 npm install
 npm run build
 npm test                                             # unit tests
-BOOK_ROOT=~/Documents/GitHub/Source-Code npm test    # plus the round-trip gate on real chapters
+BOOK_ROOT=~/path/to/book npm test    # plus the round-trip gate on real chapters
 npm run package                                      # builds the .vsix
 ```
