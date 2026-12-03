@@ -6,7 +6,7 @@
   "publisher": "reefwing",
   "license": "MIT",
   "private": true,
-  "repository": { "type": "git", "url": "https://github.com/reefwing/Copy-Editor-Studio" },
+  "repository": { "type": "git", "url": "https://github.com/Reefwing-Software/Copy-Editor-Studio" },
   "engines": {
     "vscode": "^1.90.0"
   },
