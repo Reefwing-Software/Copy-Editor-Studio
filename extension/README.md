@@ -33,7 +33,7 @@ format.
 
 ```bash
 pip install -e ../core          # into the Python that VS Code should use
-code --install-extension copy-editor-studio-0.1.0.vsix
+code --install-extension copy-editor-studio-0.1.1.vsix
 ```
 
 If `python3` on your PATH is not the interpreter where `copyeditor-core` is installed, set

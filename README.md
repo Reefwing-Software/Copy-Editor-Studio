@@ -17,7 +17,7 @@ later phase.
 ```bash
 pip install -e core
 cd extension && npm install && npm run package
-code --install-extension copy-editor-studio-0.1.0.vsix
+code --install-extension copy-editor-studio-0.1.1.vsix
 ```
 
 Open the book repository in VS Code. Then open a chapter and choose **Open in Prose Editor** from the
