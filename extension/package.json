@@ -1,0 +1,110 @@
+{
+  "name": "copy-editor-studio",
+  "displayName": "Copy Editor Studio",
+  "description": "Prose editor, word counts and house-style lints for EPUB 3 XHTML manuscripts kept in Git.",
+  "version": "0.1.0",
+  "publisher": "reefwing",
+  "license": "MIT",
+  "private": true,
+  "repository": { "type": "git", "url": "https://github.com/reefwing/Copy-Editor-Studio" },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./out/src/extension.js",
+  "activationEvents": [
+    "workspaceContains:**/manuscript/chapter_*.html"
+  ],
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "copyEditorStudio.prose",
+        "displayName": "Manuscript Prose Editor",
+        "selector": [
+          {
+            "filenamePattern": "**/manuscript/chapter_*.html"
+          }
+        ],
+        "priority": "option"
+      }
+    ],
+    "commands": [
+      {
+        "command": "copyEditorStudio.openProse",
+        "title": "Open in Prose Editor",
+        "category": "Copy Editor"
+      },
+      {
+        "command": "copyEditorStudio.openSource",
+        "title": "Open XHTML Source",
+        "category": "Copy Editor"
+      },
+      {
+        "command": "copyEditorStudio.runCheck",
+        "title": "Run make check",
+        "category": "Copy Editor"
+      },
+      {
+        "command": "copyEditorStudio.restartCore",
+        "title": "Restart Analysis Service",
+        "category": "Copy Editor"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "copyEditorStudio.openProse",
+          "when": "resourceFilename =~ /^chapter_.*\\.html$/ && activeCustomEditorId != copyEditorStudio.prose",
+          "group": "navigation"
+        },
+        {
+          "command": "copyEditorStudio.openSource",
+          "when": "activeCustomEditorId == copyEditorStudio.prose",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Copy Editor Studio",
+      "properties": {
+        "copyEditorStudio.pythonPath": {
+          "type": "string",
+          "default": "python3",
+          "description": "Python interpreter with copyeditor-core installed (pip install -e core)."
+        },
+        "copyEditorStudio.lintDelayMs": {
+          "type": "number",
+          "default": 400,
+          "description": "Delay after the last edit before lints and counts are refreshed."
+        },
+        "copyEditorStudio.showHints": {
+          "type": "boolean",
+          "default": false,
+          "description": "Show hint-level issues (adverbs) in the Problems panel."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsc -p . && node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "test": "tsc -p . && node --test out/test/*.test.js",
+    "package": "npm run build && npx @vscode/vsce package --no-dependencies"
+  },
+  "dependencies": {
+    "prosemirror-commands": "^1.7.2",
+    "prosemirror-history": "^1.5.2",
+    "prosemirror-keymap": "^1.2.3",
+    "prosemirror-model": "^1.25.13",
+    "prosemirror-state": "^1.4.4",
+    "prosemirror-view": "^1.44.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "@types/vscode": "^1.90.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2"
+  }
+}

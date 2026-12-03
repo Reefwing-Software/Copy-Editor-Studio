@@ -1,0 +1,123 @@
+/* Copyright (c) 2026 David Such. MIT License. */
+
+:root {
+  --ce-measure: 40em;
+  --ce-serif: "Iowan Old Style", "Palatino", "Georgia", serif;
+  --ce-mono: var(--vscode-editor-font-family, "SF Mono", Menlo, monospace);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  color: var(--vscode-editor-foreground);
+  background: var(--vscode-editor-background);
+}
+
+#bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  background: var(--vscode-editorWidget-background);
+  border-bottom: 1px solid var(--vscode-editorWidget-border, transparent);
+  font-family: var(--vscode-font-family);
+  font-size: 12px;
+}
+
+#toolbar button {
+  font: inherit;
+  padding: 2px 8px;
+  color: var(--vscode-button-secondaryForeground);
+  background: var(--vscode-button-secondaryBackground);
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+#toolbar button:hover { background: var(--vscode-button-secondaryHoverBackground); }
+
+#stats {
+  margin-left: auto;
+  color: var(--vscode-descriptionForeground);
+  white-space: nowrap;
+}
+
+#stats[data-band="under"], #stats[data-band="over"] { color: var(--vscode-editorWarning-foreground); }
+
+#error {
+  margin: 24px auto;
+  max-width: var(--ce-measure);
+  padding: 12px;
+  color: var(--vscode-errorForeground);
+  border: 1px solid var(--vscode-inputValidation-errorBorder);
+}
+
+#editor { padding: 24px 24px 50vh; }
+
+.ProseMirror {
+  max-width: var(--ce-measure);
+  margin: 0 auto;
+  font-family: var(--ce-serif);
+  font-size: 18px;
+  line-height: 1.6;
+  outline: none;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.ProseMirror p { margin: 0 0 0.9em; }
+
+.ce-heading { font-size: 1.5em; text-align: center; margin: 1em 0; }
+
+.ce-epigraph { font-style: italic; text-align: center; color: var(--vscode-descriptionForeground); }
+
+.ce-dialog {
+  margin: 0 0 0.9em;
+  padding-left: 12px;
+  border-left: 2px solid var(--vscode-textLink-foreground);
+}
+
+.ce-dialog .ce-dialogue { margin-bottom: 0.4em; }
+
+.ce-thought { color: var(--vscode-textPreformat-foreground); }
+
+.ce-code, .ce-console, .ce-spell { font-family: var(--ce-mono); font-size: 0.82em; }
+
+.ce-code { padding: 0 2px; border-radius: 2px; background: var(--vscode-textCodeBlock-background); }
+
+.ce-console, .ce-spell {
+  margin: 0 0 0.9em;
+  padding: 8px 12px;
+  border-radius: 4px;
+  background: var(--vscode-textCodeBlock-background);
+  white-space: pre-wrap;
+  hyphens: none;
+}
+
+.ce-console .ce-console-line { margin: 0; }
+
+.ce-spell { border-left: 3px solid var(--vscode-charts-purple, #a070d0); }
+
+.ce-scene-break { text-align: center; letter-spacing: 0.5em; color: var(--vscode-descriptionForeground); }
+
+.ce-raw {
+  margin: 0 0 0.9em;
+  padding: 4px 8px;
+  font-family: var(--ce-mono);
+  font-size: 0.75em;
+  color: var(--vscode-descriptionForeground);
+  border: 1px dashed var(--vscode-editorWidget-border, #888);
+  white-space: pre-wrap;
+}
+
+.ProseMirror-selectednode { outline: 2px solid var(--vscode-focusBorder); }
+
+.ce-issue { text-decoration-line: underline; text-decoration-style: wavy; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.ce-error { text-decoration-color: var(--vscode-editorError-foreground); }
+.ce-warning { text-decoration-color: var(--vscode-editorWarning-foreground); }
+.ce-info { text-decoration-color: var(--vscode-editorInfo-foreground); text-decoration-style: dotted; }
+.ce-hint { text-decoration-color: var(--vscode-editorHint-foreground, #888); text-decoration-style: dotted; }
