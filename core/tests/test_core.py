@@ -163,3 +163,31 @@ def test_cli_lint_fails_on_em_dash(capsys):
 def test_cli_count(capsys):
     assert main(["count", str(FIXTURE)]) == 0
     assert str(visible_word_count(SOURCE)) in capsys.readouterr().out
+
+
+def test_unwrapped_text_is_reported_at_its_position():
+    source = (
+        '<html xmlns="http://www.w3.org/1999/xhtml"><head><title>T</title></head>\n'
+        '<body><section epub:type="chapter">\n'
+        '<p>Wrapped text.</p>\n'
+        '  The goblin was struck by the arrow.\n'
+        '<div class="box"><p>[Status]</p></div>\n'
+        '</section></body></html>\n'
+    )
+    issues = [i for i in analyse_source(source)["issues"] if i["rule"] == "unwrapped-text"]
+    assert len(issues) == 1
+    issue = issues[0]
+    assert issue["severity"] == "warning"
+    assert issue["range"]["start"] == {"line": 4, "column": 3}
+    assert issue["excerpt"] == "The goblin was struck by the arrow."
+    assert analyse_source(source)["counts"]["prose"] == 2
+
+
+def test_fixture_has_no_unwrapped_text():
+    assert "unwrapped-text" not in analyse_source(SOURCE)["issueCounts"]
+
+
+def test_unwrapped_text_rule_can_be_disabled():
+    source = "<html><body><section>Loose words.</section></body></html>"
+    config = Config.from_dict({"rules": {"unwrapped-text": False}})
+    assert analyse_source(source, config)["issues"] == []

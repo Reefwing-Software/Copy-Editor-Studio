@@ -15,11 +15,11 @@ from typing import Any
 
 from . import lints
 from .counts import DEFAULT_BANDS, Band, count_words, prose_word_count, visible_word_count
-from .manuscript import parse_chapter
+from .manuscript import parse_document
 from .readability import describe, flesch_reading_ease
 
 CONFIG_FILE = ".copyeditor.json"
-ALL_RULES = ("em-dash", "long-sentence", "passive", "adverb", "ai-phrase")
+ALL_RULES = ("em-dash", "unwrapped-text", "long-sentence", "passive", "adverb", "ai-phrase")
 
 
 @dataclass
@@ -75,11 +75,13 @@ class Config:
 def analyse_source(source: str, config: Config | None = None, band: str | None = None) -> dict[str, Any]:
     """Analyse one chapter's XHTML and return a JSON-serialisable report."""
     config = config or Config()
-    blocks = parse_chapter(source)
+    blocks, stray = parse_document(source)
 
     issues: list[lints.Issue] = []
     if config.rules.get("em-dash", True):
         issues += lints.em_dashes(source)
+    if config.rules.get("unwrapped-text", True):
+        issues += lints.unwrapped(stray)
     if config.rules.get("long-sentence", True):
         issues += lints.long_sentences(blocks, config.long_sentence_words)
     if config.rules.get("passive", True):
