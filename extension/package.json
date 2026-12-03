@@ -2,7 +2,7 @@
   "name": "copy-editor-studio",
   "displayName": "Copy Editor Studio",
   "description": "Prose editor, word counts and house-style lints for EPUB 3 XHTML manuscripts kept in Git.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "reefwing",
   "license": "MIT",
   "private": true,

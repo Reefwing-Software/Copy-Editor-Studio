@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "copyeditor-core"
-version = "0.1.0"
+version = "0.1.1"
 description = "Manuscript analysis core for Copy Editor: word counts, house-style lints and a JSON-RPC service."
 readme = "README.md"
 license = { text = "MIT" }
