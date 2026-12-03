@@ -53,6 +53,7 @@ Inline `<i>` becomes a `thought` span, and inline `<em>` becomes an `emphasis` s
 | Rule | Severity | Scope | Notes |
 | --- | --- | --- | --- |
 | `em-dash` | error | Whole file | Same check as `make validate`; `lint` exits 1 |
+| `unwrapped-text` | warning | Text directly in `<body>`, `<section>` or `<div>` | Such text is not counted or checked; usually a missing `<p>` |
 | `ai-phrase` | warning | Narration, dialogue, epigraph | List from Copy Editor AI (`data/ai_phrases.txt`) |
 | `long-sentence` | info | Narration, dialogue | More than 21 words by default |
 | `passive` | info | Narration, dialogue | Pattern heuristic: a form of *be* or *get*, then a participle |

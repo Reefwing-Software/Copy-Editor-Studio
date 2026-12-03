@@ -95,7 +95,7 @@ def sentences(text: str) -> Iterator[re.Match[str]]:
     return SENTENCE.finditer(text)
 
 
-def _issue(rule: str, severity: str, message: str, block: Block, index: int, start: int, end: int) -> Issue:
+def _issue(rule: str, severity: str, message: str, block: Block, index: int | None, start: int, end: int) -> Issue:
     line, column = block.position(start)
     end_line, end_column = block.position(end)
     excerpt = " ".join(block.text[start:end].split())
@@ -109,6 +109,14 @@ def em_dashes(source: str) -> Iterator[Issue]:
             col = match.start() + 1
             yield Issue("em-dash", "error", "Em dash: use a colon, semicolon, parentheses or a full stop",
                         number, col, number, col + 1, text.strip()[:80])
+
+
+def unwrapped(blocks: list[Block]) -> Iterator[Issue]:
+    """Text outside any block is invisible to the prose rules, so say so."""
+    for block in blocks:
+        yield _issue("unwrapped-text", "warning",
+                     "Text outside a paragraph is not checked or counted as prose: wrap it in <p>",
+                     block, None, 0, len(block.text))
 
 
 def long_sentences(blocks: list[Block], limit: int) -> Iterator[Issue]:

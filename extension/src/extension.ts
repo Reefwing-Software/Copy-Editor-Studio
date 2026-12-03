@@ -4,11 +4,11 @@
 // https://opensource.org/licenses/MIT
 
 import * as vscode from "vscode";
+import { CHAPTER, isChapterPath, skipReason } from "./chapterPath";
 import { CoreClient } from "./coreClient";
 import type { Issue, Stats, WebviewMessage } from "./webview/protocol";
 
 const VIEW_TYPE = "copyEditorStudio.prose";
-const CHAPTER = /[\\/]manuscript[\\/]chapter_(\d+)\.html$/;
 
 interface Report {
   counts: { visible: number; prose: number };
@@ -32,6 +32,7 @@ const panels = new Map<string, Set<vscode.WebviewPanel>>();
 const timers = new Map<string, ReturnType<typeof setTimeout>>();
 const latest = new Map<string, { stats: Stats; issues: Issue[] }>();
 let warnedCore = false;
+const reportedSkips = new Set<string>();
 
 function config() {
   return vscode.workspace.getConfiguration("copyEditorStudio");
@@ -46,7 +47,7 @@ function getCore(): CoreClient {
 }
 
 function isChapter(document: vscode.TextDocument): boolean {
-  return document.uri.scheme === "file" && CHAPTER.test(document.uri.fsPath);
+  return document.uri.scheme === "file" && isChapterPath(document.uri.fsPath);
 }
 
 /** Chapter length band from `.copyeditor.json` "chapterBands": {"4": "standard"}. */
@@ -63,8 +64,22 @@ async function bandFor(document: vscode.TextDocument): Promise<string | undefine
   }
 }
 
+/** Say once per file why a near-miss manuscript file gets no analysis. */
+function reportSkip(document: vscode.TextDocument): void {
+  if (document.uri.scheme !== "file") return;
+  const key = document.uri.toString();
+  const reason = skipReason(document.uri.fsPath);
+  if (!reason || reportedSkips.has(key)) return;
+  reportedSkips.add(key);
+  output.appendLine(`skipped ${document.uri.fsPath}: ${reason}`);
+  void vscode.window.showInformationMessage(`Copy Editor Studio: ${reason}.`);
+}
+
 function scheduleAnalysis(document: vscode.TextDocument): void {
-  if (!isChapter(document)) return;
+  if (!isChapter(document)) {
+    reportSkip(document);
+    return;
+  }
   const key = document.uri.toString();
   clearTimeout(timers.get(key));
   timers.set(key, setTimeout(() => void analyse(document), config().get<number>("lintDelayMs", 400)));

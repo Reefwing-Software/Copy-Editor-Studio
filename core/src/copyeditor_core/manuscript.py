@@ -32,6 +32,8 @@ from html.parser import HTMLParser
 PROSE_KINDS = frozenset({"narration", "dialogue"})
 HEADING_TAGS = frozenset({"h1", "h2", "h3", "h4", "h5", "h6"})
 HIDDEN_TAGS = frozenset({"head", "script", "style"})
+# Elements whose direct text is outside any block in the manuscript vocabulary.
+CONTAINER_TAGS = frozenset({"body", "section", "article", "main", "div", "blockquote"})
 
 
 @dataclass
@@ -88,6 +90,8 @@ class _ChapterParser(HTMLParser):
         self.block_depth = 0
         self.open_spans: list[tuple[str, str, int]] = []
         self.saw_pre = False
+        # Non-blank text directly inside a container, outside any block.
+        self.unwrapped: list[Block] = []
 
     def _in_dialog(self) -> bool:
         return any(
@@ -169,16 +173,53 @@ class _ChapterParser(HTMLParser):
             self.open_spans = []
 
     def handle_data(self, data: str) -> None:
-        if self.hidden_depth or self.current is None:
+        if self.hidden_depth:
+            return
+        if self.current is None:
+            self._record_unwrapped(data)
             return
         line, col = self.getpos()
         self.current._chunks.append((len(self.current.text), line, col + 1))
         self.current.text += data
 
 
-def parse_chapter(source: str) -> list[Block]:
-    """Parse chapter XHTML into an ordered list of blocks."""
+    def _record_unwrapped(self, data: str) -> None:
+        if not data.strip() or not self.stack or self.stack[-1][0] not in CONTAINER_TAGS:
+            return
+        if not any(tag == "body" for tag, _ in self.stack):
+            return
+        line, col = self.getpos()
+        lead = len(data) - len(data.lstrip())
+        text = data.strip()
+        skipped = data[:lead]
+        newlines = skipped.count("\n")
+        if newlines:
+            line, col = line + newlines, len(skipped) - skipped.rfind("\n") - 1
+        else:
+            col += lead
+        block = Block(kind="unwrapped", text=text, line=line, column=col + 1)
+        block._chunks.append((0, line, col + 1))
+        self.unwrapped.append(block)
+
+
+def _parse(source: str) -> _ChapterParser:
     parser = _ChapterParser()
     parser.feed(source)
     parser.close()
-    return parser.blocks
+    return parser
+
+
+def parse_chapter(source: str) -> list[Block]:
+    """Parse chapter XHTML into an ordered list of blocks."""
+    return _parse(source).blocks
+
+
+def parse_document(source: str) -> tuple[list[Block], list[Block]]:
+    """Parse chapter XHTML into blocks plus any unwrapped text.
+
+    Unwrapped text sits directly in ``<body>``, ``<section>``, ``<div>`` or a
+    similar container. It belongs to no block, so it is not counted as prose and
+    no prose rule checks it. It usually means a missing ``<p>``.
+    """
+    parser = _parse(source)
+    return parser.blocks, parser.unwrapped

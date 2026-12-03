@@ -12,7 +12,11 @@ format.
 - **Block types:** narration, dialogue section, console box, spell, scene break, epigraph and
   heading. Markup the editor does not model is kept unchanged as a read-only source block.
 - **Live analysis** from `copyeditor-core`. Issues appear in the Problems panel and as underlines
-  in the prose view. The status bar shows visible and prose word counts.
+  in the prose view. The status bar shows visible and prose word counts. Text outside a paragraph
+  is flagged, because it is neither counted nor checked.
+- **Only numbered chapters are analysed.** A markup file in `manuscript/` with any other name, such
+  as `chapter_test.html`, gets a one-time notice and a line in the *Copy Editor Studio* output
+  channel saying why it was skipped.
 - **Make check:** *Copy Editor: Run make check* runs the book's continuity gate in a terminal.
 
 ## Keys

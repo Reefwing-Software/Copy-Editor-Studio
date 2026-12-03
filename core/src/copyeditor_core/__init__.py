@@ -11,12 +11,13 @@ single executable and spawned by an editor shell (VS Code extension or Tauri).
 
 from .analysis import analyse_source
 from .counts import prose_word_count, visible_word_count
-from .manuscript import Block, parse_chapter
+from .manuscript import Block, parse_chapter, parse_document
 
 __all__ = [
     "Block",
     "analyse_source",
     "parse_chapter",
+    "parse_document",
     "prose_word_count",
     "visible_word_count",
 ]
